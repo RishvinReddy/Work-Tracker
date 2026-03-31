@@ -129,7 +129,7 @@ function addDependency({ fromTaskId, toTaskId, type, threshold }) {
 
   // Cycle detection using DFS
   if (hasCycle(toTaskId, fromTaskId))
-    return { ok: false, error: "❌ Circular dependency detected (DFS)! This edge was rejected." };
+    return { ok: false, error: "Circular dependency detected (DFS)! This edge was rejected." };
 
   // Check duplicate
   if (state.dependencies.find(d => d.fromTaskId === fromTaskId && d.toTaskId === toTaskId))
@@ -198,7 +198,7 @@ function renderAdmin() {
   if (bottlenecks.length > 0) {
     kpis += `
       <div class="kpi-card warn">
-        <span class="kpi-label">🔥 Critical Bottleneck</span>
+        <span class="kpi-label">Critical Bottleneck</span>
         <span class="kpi-value">"${bottlenecks[0].title}"</span>
         <span class="kpi-sub">Blocking ${bottlenecks[0].blocksCount} downstream task(s)</span>
       </div>`;
@@ -207,7 +207,7 @@ function renderAdmin() {
   overloaded.forEach(w => {
     kpis += `
       <div class="kpi-card danger">
-        <span class="kpi-label">⚠️ Member Overloaded</span>
+        <span class="kpi-label">Member Overloaded</span>
         <span class="kpi-value">${w.name}</span>
         <span class="kpi-sub">${w.active} active tasks (limit: 3)</span>
       </div>`;
@@ -233,10 +233,10 @@ function renderAdmin() {
               ${priorityBadge(t.priority)}
             </div>
           </div>
-          <div class="task-meta">👤 ${getMemberName(t.assignedTo)} · 📅 ${t.createdAt}</div>
+          <div class="task-meta">${getMemberName(t.assignedTo)} · ${t.createdAt}</div>
           ${progressBar(t)}
           ${t.description ? `<div class="task-meta" style="font-style:italic">${t.description}</div>` : ""}
-          <button class="btn" style="font-size:0.75rem;padding:0.3rem 0.7rem;color:var(--danger);border-color:#fca5a5;" onclick="deleteTask(${t.id})">🗑 Remove</button>
+          <button class="btn" style="font-size:0.75rem;padding:0.3rem 0.7rem;color:var(--danger);border-color:#fca5a5;" onclick="deleteTask(${t.id})">Remove</button>
         </div>`).join("")
     : `<div class="empty">No tasks yet. Create your first task →</div>`;
 
@@ -260,7 +260,7 @@ function renderAdmin() {
       <div class="two-col">
         <!-- Create Task -->
         <div class="card">
-          <h2>📋 Create Task</h2>
+          <h2>Create Task</h2>
           <div class="form-group">
             <label>Task Title *</label>
             <input type="text" id="t-title" placeholder="e.g. Design API Schema">
@@ -286,13 +286,13 @@ function renderAdmin() {
               </select>
             </div>
           </div>
-          <button class="btn btn-primary" onclick="handleCreateTask()">🚀 Deploy Task</button>
+          <button class="btn btn-primary" onclick="handleCreateTask()">Deploy Task</button>
           <div id="task-alert" class="alert hidden"></div>
         </div>
 
         <!-- Dependency Engine -->
         <div class="card">
-          <h2>🔗 Graph Dependency Engine</h2>
+          <h2>Graph Dependency Engine</h2>
           <div class="form-row">
             <div class="form-group">
               <label>Parent Task (blocks)</label>
@@ -322,7 +322,7 @@ function renderAdmin() {
               <input type="number" id="dep-threshold" value="50" min="1" max="99">
             </div>
           </div>
-          <button class="btn btn-primary" onclick="handleAddDependency()">⚡ Create Dependency Edge</button>
+          <button class="btn btn-primary" onclick="handleAddDependency()">Create Dependency Edge</button>
           <div id="dep-alert" class="alert hidden"></div>
 
           <div class="dep-list">${depList}</div>
@@ -332,7 +332,7 @@ function renderAdmin() {
       <!-- Task Tracker -->
       <div class="card">
         <div class="section-header">
-          <h2>🗃 Global Task Tracker</h2>
+          <h2>Global Task Tracker</h2>
           <span class="task-meta">${state.tasks.length} task(s)</span>
         </div>
         <div class="task-grid">${taskCards}</div>
@@ -340,7 +340,7 @@ function renderAdmin() {
 
       <!-- Dependency Graph Canvas -->
       <div class="card">
-        <h2>🕸 Dependency Graph Visualization</h2>
+        <h2>Dependency Graph Visualization</h2>
         <canvas id="dep-graph-canvas" height="300"></canvas>
       </div>
     </div>`;
@@ -366,7 +366,7 @@ function renderMember() {
           <div class="task-meta">${priorityBadge(t.priority)} · ${t.createdAt}</div>
           ${progressBar(t)}
           ${t.status === "blocked"
-            ? `<div class="alert alert-error">⚠️ Blocked by upstream dependency — update parent task first.</div>`
+            ? `<div class="alert alert-error">Blocked by upstream dependency — update parent task first.</div>`
             : `<div>
                  <div class="progress-row" style="margin-bottom:0.4rem"><label>Adjust Progress</label><strong>${t.progress}%</strong></div>
                  <input type="range" min="0" max="100" value="${t.progress}"
@@ -383,7 +383,7 @@ function renderMember() {
             <span class="task-name">${t.title}</span>
             ${statusBadge(t.status)}
           </div>
-          <div class="task-meta">👤 ${getMemberName(t.assignedTo)}</div>
+          <div class="task-meta">${getMemberName(t.assignedTo)}</div>
           ${progressBar(t)}
         </div>`).join("")
     : `<div class="empty">No other tasks in system.</div>`;
@@ -557,7 +557,7 @@ function handleCreateTask() {
     alertEl.textContent = result.error;
   } else {
     alertEl.className = "alert alert-success";
-    alertEl.textContent = `✅ Task "${result.task.title}" created successfully!`;
+    alertEl.textContent = `Task "${result.task.title}" created successfully!`;
     document.getElementById("t-title").value = "";
     document.getElementById("t-desc").value  = "";
     setTimeout(() => render(), 1200); // re-render after brief toast
@@ -578,7 +578,7 @@ function handleAddDependency() {
     alertEl.textContent = result.error;
   } else {
     alertEl.className = "alert alert-success";
-    alertEl.textContent = `✅ Dependency edge created (${type})!`;
+    alertEl.textContent = `Dependency edge created (${type})!`;
     setTimeout(() => render(), 1200);
   }
 }

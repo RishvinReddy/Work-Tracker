@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Work Process Tracker — Graph-based task dependency management system with DFS cycle detection, cascade updates, and real-time bottleneck analysis.">
+  <meta name="description"
+    content="Work Process Tracker — Graph-based task dependency management system with DFS cycle detection, cascade updates, and real-time bottleneck analysis.">
   <title>Work Process Tracker</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
 
   <div class="app-wrapper">
@@ -17,9 +20,9 @@
     <nav>
       <div class="nav-brand">
         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-          <rect x="9" y="3" width="6" height="4" rx="1"/>
-          <path d="m9 12 2 2 4-4"/>
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="m9 12 2 2 4-4" />
         </svg>
         <span class="nav-title">Work Process Tracker</span>
       </div>
@@ -28,16 +31,16 @@
         <!-- Role Switcher -->
         <div class="role-pills">
           <button class="pill active" data-role="admin" onclick="setRole('admin')">
-            🛡 Admin
+            Admin
           </button>
           <button class="pill" data-role="member" onclick="setRole('member')">
-            👤 Member
+            Member
           </button>
         </div>
 
         <!-- Seed Demo Button -->
         <button class="btn" onclick="seedDemo()" style="font-size:0.8rem;padding:0.4rem 0.85rem;">
-          🎬 Load Demo Data
+          Load Demo Data
         </button>
       </div>
     </nav>
@@ -51,4 +54,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
